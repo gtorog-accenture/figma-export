@@ -11,41 +11,37 @@ const params = {
 };
 
 async function getProjects(teamId) {
-  try {
-    const response = await fetch(
-      `https://api.figma.com/v1/teams/${teamId}/projects`,
-      params,
-    );
+  const response = await fetch(
+    `https://api.figma.com/v2/teams/${teamId}/folders`,
+    params,
+  );
 
-    const data = await response.json();
+  const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.err || data.message);
-    }
-
-    return data;
-  } catch (error) {
-    throw error;
+  if (!response.ok) {
+    throw new Error(data.err || data.message || data.error || `HTTP ${response.status}`);
   }
+
+  if (!Array.isArray(data.folders)) {
+    throw new Error("Figma API response did not include a folders array");
+  }
+
+  return { projects: data.folders };
 }
 
 async function getFiles(projectId) {
-  try {
-    const response = await fetch(
-      `https://api.figma.com/v1/projects/${projectId}/files`,
-      params,
-    );
+  const response = await fetch(
+    `https://api.figma.com/v2/folders/${projectId}/files`,
+    params,
+  );
 
-    const data = await response.json();
+  const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.err || data.message);
-    }
-
-    return data;
-  } catch (error) {
-    throw error;
+  if (!response.ok) {
+    throw new Error(data.err || data.message || data.error || `HTTP ${response.status}`);
   }
+
+  return data;
 }
 
 function parseArgs(argv) {

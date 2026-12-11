@@ -22,7 +22,7 @@ This tool leverages [Figma's REST API](https://www.figma.com/developers/api) and
 
 Other versions may work, but have not been officially tested.
 
-You will also need a [Figma access token](https://www.figma.com/developers/api#authentication) with scope access to **file content** that you can generate through your Figma user profile settings.
+You will also need a [Figma access token](https://www.figma.com/developers/api#authentication) with **folders:read** to discover team folders and list their files, and access to **file content** to download them.
 
 > [!NOTE]
 > You must disable opening links in the Figma desktop app in order for downloads to work. See the [Figma docs](https://help.figma.com/hc/articles/360039824334-Open-links-in-the-desktop-app#h_01HW8HDP9DN3HTMQ65XQMXR88A) on how to disable this setting.
@@ -100,7 +100,7 @@ You are free to manually construct this file as long as it follows this structur
 ]
 ```
 
-This is a modified structure from the return value of [Figma's GET project files](https://www.figma.com/developers/api#get-project-files-endpoint) endpoint.
+Team discovery uses `GET /v2/teams/{team_id}/folders`; project file discovery uses `GET /v2/folders/{folder_id}/files`. The tool keeps the same `projects` structure expected by its commands.
 
 #### Filtering files by date
 
